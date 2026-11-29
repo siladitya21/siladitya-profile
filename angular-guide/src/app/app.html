@@ -1,0 +1,23 @@
+<div class="app-shell">
+  <app-site-header
+    [query]="search()"
+    [menuOpen]="menuOpen()"
+    (queryChange)="search.set($event)"
+    (menuToggle)="menuOpen.update(open => !open)"
+    (navigate)="scrollTo($event)" />
+
+  <app-chapter-navigation
+    [chapters]="filteredChapters()"
+    [menuOpen]="menuOpen()"
+    (navigate)="scrollTo($event)" />
+
+  <main id="top">
+    <app-course-hero [chapterCount]="chapters().length" />
+    <section class="chapters" aria-label="Course chapters">
+      @for (chapter of filteredChapters(); track chapter.id) {
+        <app-chapter-card [chapter]="chapter" (focus)="scrollTo($event)" />
+      }
+      @if (!filteredChapters().length) { <p class="no-results">No matching chapters</p> }
+    </section>
+  </main>
+</div>
