@@ -9,9 +9,9 @@ import { ProgressBarModule } from 'primeng/progressbar';
   template: `
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
-        <p class="eyebrow">Modern Angular syllabus</p>
-        <h1 id="page-title">Learn Angular,<br /><em>chapter by chapter.</em></h1>
-        <p class="lede">A practical field guide for building confident, maintainable Angular applications.</p>
+        <p class="eyebrow">{{ eyebrow() }}</p>
+        <h1 id="page-title">Learn {{ subject() }},<br /><em>chapter by chapter.</em></h1>
+        <p class="lede">{{ description() }}</p>
       </div>
       <p-card styleClass="progress-card">
         <span class="progress-label">YOUR LEARNING PATH</span>
@@ -23,4 +23,7 @@ import { ProgressBarModule } from 'primeng/progressbar';
 })
 export class CourseHeroComponent {
   readonly chapterCount = input(0);
+  readonly subject = input('Angular');
+  readonly eyebrow = input('Modern Angular syllabus');
+  readonly description = input('A practical field guide for building confident, maintainable Angular applications.');
 }

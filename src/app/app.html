@@ -1,8 +1,10 @@
 <div class="app-shell">
   <app-site-header
+    [tutorial]="tutorial()"
     [query]="search()"
     [menuOpen]="menuOpen()"
     (queryChange)="search.set($event)"
+    (tutorialChange)="selectTutorial($event)"
     (menuToggle)="menuOpen.update(open => !open)"
     (navigate)="scrollTo($event)" />
 
@@ -12,7 +14,7 @@
     (navigate)="scrollTo($event)" />
 
   <main id="top">
-    <app-course-hero [chapterCount]="chapters().length" />
+    <app-course-hero [chapterCount]="chapters().length" [subject]="course().name" [eyebrow]="course().eyebrow" [description]="course().description" />
     <section class="chapters" aria-label="Course chapters">
       @for (chapter of filteredChapters(); track chapter.id) {
         <app-chapter-card [chapter]="chapter" (focus)="scrollTo($event)" />

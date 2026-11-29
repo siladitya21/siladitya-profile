@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Node.js, one chapter at a time</title>
+  </head>
+  <body>
+    <article class="chapter" id="node-chapter-01">
+      <div class="chapter-top">
+        <span class="chapter-no">01</span>
+        <span class="chapter-tag">One-chapter guide</span>
+      </div>
+      <h2>Build your first Node.js HTTP server</h2>
+      <p class="chapter-desc">Go from the Node.js runtime to a working server, and learn the core ideas behind handling requests safely.</p>
+      <div class="topics">
+        <span>Node.js runtime</span><span>npm &amp; modules</span><span>HTTP server</span><span>Async I/O</span><span>Environment variables</span>
+      </div>
+      <div class="chapter-content">
+        <section class="answer-guide">
+          <div class="answer-list">
+            <section class="answer">
+              <h3>1. What Node.js does</h3>
+              <p>Node.js runs JavaScript outside a browser. It uses Google’s V8 engine and adds APIs for files, networking, and processes. Its event loop lets one JavaScript thread coordinate many I/O operations without waiting for each one to finish in turn. That makes Node a practical choice for web APIs, command-line tools, and real-time services.</p>
+              <p>Asynchronous I/O does not make CPU-heavy JavaScript run in parallel. Long calculations can still block the event loop, so move intensive work to worker threads or a separate service when needed.</p>
+            </section>
+            <section class="answer">
+              <h3>2. Create a project</h3>
+              <p>Install a supported Node.js LTS release, make a new folder, and initialize its package manifest:</p>
+              <pre><code>mkdir hello-node
+cd hello-node
+npm init -y</code></pre>
+              <p>Add <code>"type": "module"</code> and a start script such as <code>"start": "node server.js"</code> to <code>package.json</code>. Node can then use standard ES module <code>import</code> statements in your files.</p>
+            </section>
+            <section class="answer">
+              <h3>3. Start a small HTTP server</h3>
+              <p>Create <code>server.js</code>. The built-in <code>node:http</code> module is enough for this first server; no framework is required.</p>
+              <pre><code>import { createServer } from 'node:http';
+
+const server = createServer((request, response) =&gt; {
+  if (request.url === '/health' &amp;&amp; request.method === 'GET') {
+    response.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
+    response.end(JSON.stringify({ status: 'ok' }));
+    return;
+  }
+
+  response.writeHead(404, { 'content-type': 'application/json; charset=utf-8' });
+  response.end(JSON.stringify({ error: 'Not found' }));
+});
+
+const port = Number(process.env.PORT) || 3000;
+server.listen(port, () =&gt; console.log(`Listening on http://localhost:${port}`));</code></pre>
+              <p>Run it with <code>npm start</code>, then open <code>http://localhost:3000/health</code>. The request handler checks both the URL and HTTP method, returns JSON, and sends a useful status code for unknown routes.</p>
+            </section>
+            <section class="answer">
+              <h3>4. Understand the request lifecycle</h3>
+              <p>For each request, Node gives your handler a request object and a response object. Read the method, URL, headers, and (when needed) the request body; choose a status and headers; then finish the response with <code>response.end()</code>. Always handle expected failures and avoid returning stack traces or secrets to a client.</p>
+              <p>When your handler calls a database or another API, use its asynchronous API and await the result. Do not block the event loop with synchronous file or network operations in a request path.</p>
+            </section>
+            <section class="answer">
+              <h3>5. Keep configuration and secrets out of code</h3>
+              <p>Read deployment-specific values from environment variables, as the server does for <code>PORT</code>. Keep credentials out of source control, validate configuration when the process starts, and use HTTPS at the public edge. For a larger app, add a router and a framework such as Express or Fastify after you understand the request and response flow.</p>
+            </section>
+            <section class="answer">
+              <h3>Practice</h3>
+              <p>Add a <code>GET /</code> route that returns a short welcome message. Then add a route that returns a different status code and JSON response when a required query parameter is missing. Keep the response format consistent and test both routes in a browser or with <code>curl</code>.</p>
+            </section>
+          </div>
+        </section>
+      </div>
+    </article>
+  </body>
+</html>
