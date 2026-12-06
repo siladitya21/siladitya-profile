@@ -24,7 +24,7 @@ html { scroll-behavior: smooth; }
 .search input.p-inputtext:focus { border-color: #a7a0e8; box-shadow: 0 0 0 3px #6658d31c; }
 .menu-button { display: none; }
 .tutorial-picker.p-select { height: 40px; border: 1px solid #e8e9f0; border-radius: 10px; background: #fff; font-size: 12px; }
-.tutorial-picker.p-select .p-select-label { padding: 0 0 0 12px; color: var(--ink); font: inherit; font-size: 12px; }
+.tutorial-picker.p-select .p-select-label { display: flex; align-items: center; padding: 0 0 0 12px; color: var(--ink); font: inherit; font-size: 12px; }
 .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .home-link { display: grid; width: 34px; height: 34px; flex: 0 0 auto; place-items: center; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); font-size: 12px; text-decoration: none; transition: color .2s, border-color .2s, background .2s; }
 .home-link:hover, .home-link:focus-visible { border-color: #d9d6f7; background: #f1efff; color: var(--brand); }
