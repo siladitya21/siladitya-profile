@@ -23,6 +23,7 @@
         <p class="pf-eyebrow">{{ profile.role }} · {{ profile.location }}</p>
         <h1 id="pf-title">Hi, I'm {{ profile.firstName }}.<br /><em>{{ profile.headline }}</em></h1>
         <p class="pf-lede">{{ profile.intro }}</p>
+        <p class="pf-open"><span class="pf-dot" aria-hidden="true"></span>{{ profile.availability }}</p>
         <div class="pf-actions">
           <a class="pf-btn pf-btn-primary" routerLink="/tutorials">Browse tutorials <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
           <a class="pf-btn pf-btn-ghost" routerLink="/" fragment="projects">See my work</a>
@@ -31,9 +32,9 @@
       <div class="pf-hero-side">
         <img class="pf-avatar" [src]="profile.photo" [alt]="'Portrait of ' + profile.name" width="220" height="220" />
         <dl class="pf-stats">
+          <div><dt>Years</dt><dd>{{ profile.yearsExperience }}</dd></div>
           <div><dt>Tutorials</dt><dd>{{ tutorials.length }}</dd></div>
           <div><dt>Chapters</dt><dd>{{ totalChapters }}</dd></div>
-          <div><dt>Projects</dt><dd>{{ profile.projects.length }}</dd></div>
         </dl>
       </div>
     </section>
@@ -44,6 +45,17 @@
         <p class="pf-kicker">About</p>
         <h2 id="about-title">A little about me</h2>
         @for (paragraph of profile.about; track $index) { <p class="pf-body">{{ paragraph }}</p> }
+        <dl class="pf-facts">
+          @for (fact of profile.facts; track fact.label) {
+            <div class="pf-card"><dd>{{ fact.value }}</dd><dt>{{ fact.label }}</dt></div>
+          }
+        </dl>
+        <h3 class="pf-subhead">Journey</h3>
+        <ol class="pf-journey">
+          @for (step of profile.journey; track step.year) {
+            <li><span class="pf-year">{{ step.year }}</span><span><strong>{{ step.title }}</strong> {{ step.detail }}</span></li>
+          }
+        </ol>
       </div>
       <div class="pf-gallery">
         @for (photo of profile.gallery; track photo.src) {
@@ -120,7 +132,7 @@
       @if (contacts.length) {
         <div class="pf-contact-links">
           @for (contact of contacts; track contact.label) {
-            <a class="pf-btn pf-btn-light" [href]="contact.href" target="_blank" rel="noopener">
+            <a class="pf-btn pf-btn-light" [href]="contact.href" [attr.target]="contact.href.startsWith('http') ? '_blank' : null" rel="noopener">
               <i [class]="contact.icon" aria-hidden="true"></i> {{ contact.label }}
             </a>
           }
