@@ -1,0 +1,136 @@
+<div class="pf">
+  <header class="pf-nav">
+    <a class="pf-brand" routerLink="/" fragment="top" (click)="menuOpen.set(false)">
+      <span class="pf-brand-mark">{{ profile.initials }}</span>
+      <span>{{ profile.name }}</span>
+    </a>
+    <button class="pf-nav-toggle" type="button" (click)="menuOpen.update(open => !open)"
+      [attr.aria-expanded]="menuOpen()" aria-controls="pf-links" aria-label="Toggle navigation">
+      <i class="pi" [class.pi-bars]="!menuOpen()" [class.pi-times]="menuOpen()" aria-hidden="true"></i>
+    </button>
+    <nav id="pf-links" class="pf-links" [class.open]="menuOpen()" aria-label="Main">
+      @for (section of sections; track section.id) {
+        <a routerLink="/" [fragment]="section.id" (click)="menuOpen.set(false)">{{ section.label }}</a>
+      }
+      <a class="pf-links-cta" routerLink="/tutorials">Open tutorials <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="pf-hero" aria-labelledby="pf-title">
+      <div class="pf-hero-copy">
+        <p class="pf-eyebrow">{{ profile.role }} · {{ profile.location }}</p>
+        <h1 id="pf-title">Hi, I'm {{ profile.firstName }}.<br /><em>{{ profile.headline }}</em></h1>
+        <p class="pf-lede">{{ profile.intro }}</p>
+        <div class="pf-actions">
+          <a class="pf-btn pf-btn-primary" routerLink="/tutorials">Browse tutorials <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
+          <a class="pf-btn pf-btn-ghost" routerLink="/" fragment="projects">See my work</a>
+        </div>
+      </div>
+      <div class="pf-hero-side">
+        <img class="pf-avatar" [src]="profile.photo" [alt]="'Portrait of ' + profile.name" width="220" height="220" />
+        <dl class="pf-stats">
+          <div><dt>Tutorials</dt><dd>{{ tutorials.length }}</dd></div>
+          <div><dt>Chapters</dt><dd>{{ totalChapters }}</dd></div>
+          <div><dt>Projects</dt><dd>{{ profile.projects.length }}</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="pf-section pf-about" aria-labelledby="about-title">
+      <div>
+        <p class="pf-kicker">About</p>
+        <h2 id="about-title">A little about me</h2>
+        @for (paragraph of profile.about; track $index) { <p class="pf-body">{{ paragraph }}</p> }
+      </div>
+      <div class="pf-gallery">
+        @for (photo of profile.gallery; track photo.src) {
+          <img [src]="photo.src" [alt]="photo.alt" loading="lazy" />
+        }
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="pf-section" aria-labelledby="skills-title">
+      <p class="pf-kicker">Skills</p>
+      <h2 id="skills-title">What I work with</h2>
+      <div class="pf-skill-groups">
+        @for (group of profile.skills; track group.group) {
+          <div class="pf-card pf-skill-group">
+            <h3>{{ group.group }}</h3>
+            <ul class="pf-pills">
+              @for (skill of group.items; track skill) { <li>{{ skill }}</li> }
+            </ul>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="pf-section" aria-labelledby="projects-title">
+      <p class="pf-kicker">Projects</p>
+      <h2 id="projects-title">Things I've built</h2>
+      <div class="pf-grid">
+        @for (project of profile.projects; track project.title) {
+          <article class="pf-card pf-project">
+            <span class="pf-icon"><i [class]="project.icon" aria-hidden="true"></i></span>
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.summary }}</p>
+            <ul class="pf-tags">@for (tech of project.stack; track tech) { <li>{{ tech }}</li> }</ul>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- Tutorials -->
+    <section id="tutorials" class="pf-section" aria-labelledby="tutorials-title">
+      <div class="pf-section-head">
+        <div>
+          <p class="pf-kicker">Tutorials</p>
+          <h2 id="tutorials-title">Learn with me, chapter by chapter</h2>
+          <p class="pf-body">Free, hands-on guides written from real project experience.</p>
+        </div>
+        <a class="pf-link" routerLink="/tutorials">All tutorials <i class="pi pi-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="pf-grid pf-grid-3">
+        @for (tutorial of tutorials; track tutorial.id) {
+          <a class="pf-card pf-tutorial" [routerLink]="['/tutorials', tutorial.id]">
+            <div class="pf-tutorial-top">
+              <span class="pf-tutorial-mark">{{ tutorial.brandMark }}</span>
+              <span class="pf-count">{{ tutorial.chapterCount }} {{ tutorial.chapterCount === 1 ? 'chapter' : 'chapters' }}</span>
+            </div>
+            <h3>{{ tutorial.name }}</h3>
+            <p>{{ tutorial.description }}</p>
+            <ul class="pf-tags">@for (topic of tutorial.highlights; track topic) { <li>{{ topic }}</li> }</ul>
+            <span class="pf-tutorial-go">Start learning <i class="pi pi-arrow-right" aria-hidden="true"></i></span>
+          </a>
+        }
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="pf-section pf-contact" aria-labelledby="contact-title">
+      <div>
+        <p class="pf-kicker">Contact</p>
+        <h2 id="contact-title">Let's build something together</h2>
+        <p class="pf-body">Have a project, a question about a tutorial, or just want to say hello? I'd love to hear from you.</p>
+      </div>
+      @if (contacts.length) {
+        <div class="pf-contact-links">
+          @for (contact of contacts; track contact.label) {
+            <a class="pf-btn pf-btn-light" [href]="contact.href" target="_blank" rel="noopener">
+              <i [class]="contact.icon" aria-hidden="true"></i> {{ contact.label }}
+            </a>
+          }
+        </div>
+      }
+    </section>
+  </main>
+
+  <footer class="pf-footer">
+    <span>© {{ year }} {{ profile.name }}</span>
+    <a routerLink="/tutorials">Tutorials</a>
+  </footer>
+</div>
